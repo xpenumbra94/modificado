@@ -1,0 +1,740 @@
+```html
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>ADEGest Pro - Gestão Inteligente</title>
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+
+  body {
+    background: #f0f2f8;
+    min-height: 100vh;
+  }
+
+  /* --- LOGIN MODERNIZADO --- */
+  #loginBox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .login-card {
+    background: white;
+    border-radius: 32px;
+    padding: 32px 28px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .login-card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0b2b5c;
+    margin-bottom: 8px;
+  }
+
+  .login-card p {
+    color: #5e6f8d;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .pin-input-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .pin-input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 4px;
+    border: 2px solid #e2e8f0;
+    border-radius: 60px;
+    background: #f9fafc;
+    transition: 0.2s;
+  }
+
+  .pin-input-group input:focus {
+    border-color: #0b3d91;
+    outline: none;
+    background: white;
+  }
+
+  .login-btn {
+    background: #0b3d91;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 8px rgba(11, 61, 145, 0.2);
+  }
+
+  .login-btn:hover {
+    background: #062a66;
+    transform: scale(0.98);
+  }
+
+  /* --- HEADER E NAVEGAÇÃO MELHORADA --- */
+  header {
+    background: linear-gradient(135deg, #0b2b5c 0%, #0a3e7a 100%);
+    color: white;
+    padding: 16px 20px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  header h2 {
+    font-size: 1.7rem;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  header h2 i {
+    font-size: 28px;
+  }
+
+  /* Menu Tabs */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    background: #f1f5f9;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #1e2f4e;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  nav button i {
+    font-size: 18px;
+  }
+
+  nav button:hover {
+    background: #e0e7ff;
+    transform: translateY(-2px);
+  }
+
+  /* Seções */
+  .section {
+    display: none;
+    padding: 24px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fade 0.25s ease;
+  }
+
+  .active {
+    display: block;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(6px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Grid responsivo */
+  .dashboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .card-stats {
+    flex: 1;
+    min-width: 260px;
+    background: white;
+    border-radius: 28px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+  }
+
+  .card-stats h3 {
+    color: #334155;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .total-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: #0b3d91;
+    margin: 8px 0;
+  }
+
+  .historico-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 12px;
+    padding-right: 6px;
+  }
+
+  .venda-item-modern {
+    background: #f8fafc;
+    border-left: 5px solid #0b3d91;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    transition: 0.1s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .venda-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .venda-produto {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .venda-detalhe {
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .edit-btn {
+    background: #eef2ff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 40px;
+    color: #0b3d91;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .edit-btn:hover {
+    background: #0b3d91;
+    color: white;
+  }
+
+  /* Tabela moderna */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: #f1f5f9;
+    padding: 16px 12px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e9edf2;
+    text-align: center;
+  }
+
+  /* Formulários cards */
+  .form-card {
+    background: white;
+    border-radius: 32px;
+    padding: 28px;
+    max-width: 580px;
+    margin: 0 auto;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1e2f4e;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 28px;
+    font-size: 15px;
+    transition: 0.2s;
+    background: #ffffff;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: #0b3d91;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.1);
+  }
+
+  .btn-primary {
+    background: #0b3d91;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary:hover {
+    background: #062a66;
+    transform: translateY(-1px);
+  }
+
+  .empty-message {
+    text-align: center;
+    padding: 32px;
+    color: #6c757d;
+    font-style: italic;
+  }
+
+  /* badges de stock */
+  .stock-badge {
+    background: #e6f7e6;
+    color: #1f7b4d;
+    border-radius: 40px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+  }
+
+  .stock-low {
+    background: #ffe6e5;
+    color: #b91c1c;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #6c86a3;
+    font-size: 13px;
+  }
+
+  @media (max-width: 720px) {
+    nav button {
+      padding: 8px 18px;
+      font-size: 13px;
+    }
+    .total-value {
+      font-size: 32px;
+    }
+    .venda-item-modern {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 🔐 LOGIN MELHORADO -->
+<div id="loginBox">
+  <div class="login-card">
+    <i class="fas fa-shield-alt" style="font-size: 48px; color: #0b3d91; margin-bottom: 12px;"></i>
+    <h3>Código de Segurança</h3>
+    <p>Crie um PIN para proteger o sistema</p>
+    <div class="pin-input-group">
+      <input id="pinInput" type="password" placeholder="••••" maxlength="6" autocomplete="off">
+    </div>
+    <button class="login-btn" onclick="setPin()"><i class="fas fa-lock"></i> Iniciar Sistema</button>
+  </div>
+</div>
+
+<header>
+  <h2><i class="fas fa-wine-bottle"></i> ADEGest Pro · Gestão Inteligente</h2>
+</header>
+
+<nav>
+  <button onclick="show('painel')"><i class="fas fa-chart-line"></i> Painel</button>
+  <button onclick="show('prod')"><i class="fas fa-boxes"></i> Produtos</button>
+  <button onclick="show('vendas')"><i class="fas fa-cash-register"></i> Vendas</button>
+</nav>
+
+<!-- PAINEL (DASHBOARD) -->
+<div id="painel" class="section active">
+  <div class="dashboard-grid">
+    <div class="card-stats">
+      <h3><i class="fas fa-coins"></i> Total de Vendas</h3>
+      <div class="total-value" id="totalVendas">0 Kz</div>
+      <div style="margin-top: 8px;"><i class="fas fa-history"></i> Últimas transações</div>
+      <div class="historico-scroll" id="vendaHistorico"></div>
+    </div>
+    <div class="card-stats" style="flex: 2;">
+      <h3><i class="fas fa-archive"></i> Inventário Atual</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Produto</th><th>Preço (Kz)</th><th>Stock</th><th>Status</th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUTOS - ADICIONAR PRODUTOS -->
+<div id="prod" class="section">
+  <div class="form-card">
+    <h3 style="margin-bottom: 24px; display: flex; gap: 12px;"><i class="fas fa-plus-circle"></i> Novo Produto</h3>
+    <div class="form-group">
+      <label><i class="fas fa-tag"></i> Nome</label>
+      <input id="nome" type="text" placeholder="Ex: Cerveja N'gola, Vinho Tinto..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-money-bill-wave"></i> Preço (Kz)</label>
+      <input id="preco" type="number" placeholder="0,00 Kz" step="0.01">
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-cubes"></i> Quantidade inicial</label>
+      <input id="qtd" type="number" placeholder="Unidades" min="0">
+    </div>
+    <button class="btn-primary" onclick="add()"><i class="fas fa-save"></i> Adicionar Produto</button>
+  </div>
+</div>
+
+<!-- VENDAS - REGISTAR VENDAS -->
+<div id="vendas" class="section">
+  <div class="form-card">
+    <h3 style="margin-bottom: 20px;"><i class="fas fa-receipt"></i> Registrar Venda</h3>
+    <div class="form-group">
+      <label><i class="fas fa-wine-bottle"></i> Produto</label>
+      <select id="select"></select>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-hashtag"></i> Quantidade</label>
+      <input id="qvenda" type="number" placeholder="Quantidade a vender" min="1">
+    </div>
+    <button class="btn-primary" onclick="vender()"><i class="fas fa-check-circle"></i> Confirmar Venda</button>
+  </div>
+</div>
+
+<script>
+  // DADOS INICIALMENTE VAZIOS - NENHUM PRODUTO PRÉ-ANEXADO
+  let produtos = [];
+  let vendasTotal = 0;
+  let historico = [];
+  let pin = null;
+
+  /* 🔐 DEFINIR PIN */
+  function setPin() {
+    let value = document.getElementById("pinInput").value.trim();
+    if (value.length < 3) {
+      alert("⚠️ Código muito fraco! Use pelo menos 3 caracteres.");
+      return;
+    }
+    pin = value;
+    document.getElementById("loginBox").style.display = "none";
+    render(); // renderiza os dados vazios corretamente
+  }
+
+  /* VALIDA PIN E EDITA VENDA */
+  function checkPinAndEdit(index) {
+    if (!pin) {
+      alert("Sessão não iniciada.");
+      return;
+    }
+    let codigo = prompt("🔒 Digite o código de segurança para editar esta venda:");
+    if (codigo !== pin) {
+      alert("❌ Código inválido! Ação cancelada.");
+      return;
+    }
+
+    let novaQtd = prompt("✏️ Nova quantidade (unidades):", historico[index].qtd);
+    if (novaQtd === null) return;
+    novaQtd = parseInt(novaQtd);
+    if (isNaN(novaQtd) || novaQtd < 0) {
+      alert("Quantidade inválida.");
+      return;
+    }
+
+    let venda = historico[index];
+    let produtoAlvo = produtos[venda.index];
+
+    if (!produtoAlvo) {
+      alert("Erro: produto não encontrado.");
+      return;
+    }
+
+    // Reverter stock antigo
+    produtoAlvo.qtd += venda.qtd;
+
+    // Validar novo stock
+    if (produtoAlvo.qtd < novaQtd) {
+      alert(`❌ Stock insuficiente! Disponível: ${produtoAlvo.qtd} unidades.`);
+      produtoAlvo.qtd -= venda.qtd; // volta atrás
+      return;
+    }
+
+    // Subtrair nova quantidade
+    produtoAlvo.qtd -= novaQtd;
+
+    // Atualizar total de vendas
+    let valorAntigo = venda.valor;
+    let novoValor = novaQtd * produtoAlvo.preco;
+    vendasTotal = vendasTotal - valorAntigo + novoValor;
+
+    // Atualizar histórico
+    venda.qtd = novaQtd;
+    venda.valor = novoValor;
+
+    render();
+    alert("✅ Venda editada com sucesso!");
+  }
+
+  /* NAVEGAÇÃO */
+  function show(id) {
+    if (!pin) {
+      alert("🔐 Por favor, defina o código de segurança primeiro!");
+      return;
+    }
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    render();
+  }
+
+  /* ADICIONAR PRODUTO */
+  function add() {
+    if (!pin) {
+      alert("Defina o PIN antes de adicionar produtos.");
+      return;
+    }
+    let nomeProd = document.getElementById("nome").value.trim();
+    let precoProd = parseFloat(document.getElementById("preco").value);
+    let qtdProd = parseInt(document.getElementById("qtd").value);
+
+    if (!nomeProd) {
+      alert("Informe o nome do produto.");
+      return;
+    }
+    if (isNaN(precoProd) || precoProd <= 0) {
+      alert("Preço inválido (maior que zero).");
+      return;
+    }
+    if (isNaN(qtdProd) || qtdProd < 0) {
+      alert("Quantidade inválida.");
+      return;
+    }
+
+    produtos.push({
+      nome: nomeProd,
+      preco: precoProd,
+      qtd: qtdProd
+    });
+
+    // Limpar campos
+    document.getElementById("nome").value = "";
+    document.getElementById("preco").value = "";
+    document.getElementById("qtd").value = "";
+
+    render();
+    // Mudar para painel para visualizar o inventário atualizado
+    show('painel');
+  }
+
+  /* VENDER */
+  function vender() {
+    if (!pin) {
+      alert("Sistema não inicializado.");
+      return;
+    }
+    let selectElem = document.getElementById("select");
+    let selectedIndex = selectElem.value;
+    if (selectedIndex === "" || produtos.length === 0) {
+      alert("❌ Nenhum produto cadastrado. Adicione produtos primeiro.");
+      return;
+    }
+    let qtdVenda = parseInt(document.getElementById("qvenda").value);
+    if (isNaN(qtdVenda) || qtdVenda <= 0) {
+      alert("Quantidade válida é obrigatória (maior que zero).");
+      return;
+    }
+
+    let idx = parseInt(selectedIndex);
+    let produto = produtos[idx];
+    if (!produto) return;
+
+    if (produto.qtd < qtdVenda) {
+      alert(`Stock insuficiente! Estoque atual de ${produto.nome}: ${produto.qtd} unidades.`);
+      return;
+    }
+
+    let valorVenda = produto.preco * qtdVenda;
+    produto.qtd -= qtdVenda;
+    vendasTotal += valorVenda;
+
+    historico.push({
+      produto: produto.nome,
+      index: idx,
+      qtd: qtdVenda,
+      valor: valorVenda
+    });
+
+    document.getElementById("qvenda").value = "";
+    render();
+    show('painel'); // após venda, mostra painel com o resumo
+  }
+
+  /* RENDERIZAÇÃO COMPLETA - SEM PRODUTOS PRÉ-DEFINIDOS */
+  function render() {
+    // Tabela de produtos (inventário)
+    let tbody = document.getElementById("lista");
+    let selectProd = document.getElementById("select");
+
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    selectProd.innerHTML = "";
+
+    if (produtos.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-message"><i class="fas fa-box-open"></i> Nenhum produto cadastrado. Vá em "Produtos" e adicione.</td></tr>';
+      selectProd.innerHTML = '<option value="">-- Sem produtos disponíveis --</option>';
+    } else {
+      produtos.forEach((p, i) => {
+        let stockClass = (p.qtd <= 3 && p.qtd > 0) ? "stock-low" : "";
+        let stockText = p.qtd <= 0 ? "Esgotado" : `${p.qtd} un.`;
+        let badge = `<span class="stock-badge ${stockClass}">${stockText}</span>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td style="font-weight:500;">${escapeHtml(p.nome)}</td>
+            <td>${p.preco.toFixed(2)} Kz</td>
+            <td>${p.qtd}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+        selectProd.innerHTML += `<option value="${i}">${escapeHtml(p.nome)} (${p.qtd} disponíveis)</option>`;
+      });
+    }
+
+    // Total de vendas
+    let totalElement = document.getElementById("totalVendas");
+    if (totalElement) totalElement.innerText = vendasTotal.toFixed(2) + " Kz";
+
+    // Histórico de vendas
+    let historicoDiv = document.getElementById("vendaHistorico");
+    if (historicoDiv) {
+      historicoDiv.innerHTML = "";
+      if (historico.length === 0) {
+        historicoDiv.innerHTML = '<div class="empty-message"><i class="fas fa-receipt"></i> Nenhuma venda registrada</div>';
+      } else {
+        // Exibir do mais recente para o mais antigo (reverse)
+        historico.slice().reverse().forEach((v, idx) => {
+          let originalIndex = historico.length - 1 - idx;
+          historicoDiv.innerHTML += `
+            <div class="venda-item-modern">
+              <div class="venda-info">
+                <div class="venda-produto"><i class="fas fa-wine-bottle"></i> ${escapeHtml(v.produto)}</div>
+                <div class="venda-detalhe">📦 ${v.qtd} unidade(s) • 💵 ${v.valor.toFixed(2)} Kz</div>
+              </div>
+              <button class="edit-btn" onclick="checkPinAndEdit(${originalIndex})">
+                <i class="fas fa-pen"></i> Editar
+              </button>
+            </div>
+          `;
+        });
+      }
+    }
+  }
+
+  // escape para segurança
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // GARANTIR QUE NENHUM PRODUTO DEMO É ADICIONADO
+  // Inicialização completamente vazia, sem nenhum produto predefinido
+  window.onload = () => {
+    // Certificando que arrays estão vazios (reforço)
+    produtos = [];
+    vendasTotal = 0;
+    historico = [];
+    pin = null;
+    // A interface de login está ativa, não mostra dados até definir PIN
+    // Após login, o render mostrará os arrays vazios corretamente
+    render(); 
+  };
+</script>
+<footer>
+  <i class="fas fa-shield-alt"></i> Sistema seguro com PIN · Adicione seus próprios produtos
+</footer>
+</body>
+</html>
+```
